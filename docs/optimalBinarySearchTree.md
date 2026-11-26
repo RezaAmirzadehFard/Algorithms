@@ -5,6 +5,39 @@
 
 ### Formula :
 
+## Suboptimality:
+We prove **suboptimality** of a Dynamic Programming problem with **Proofing by Contradiction (برهان خلف)**.
+
+**Initial Assumption (فرض مسئله):**
+
+
+```
+
+```
+
+**To Prove (Claim/حکم):**
+
+
+**Assume the opposite of claim (فرض خلف):**
+
+
+**Find a better solution:**
+
+
+**Replace the subsolution:**
+
+
+**Obtain a better overall solution:**
+
+
+**Reach a contradiction:**
+ **※**
+
+**Conclude optimal substructure:**
+
+
+**Conclusion:**
+
 
 
 ## Top-Down :

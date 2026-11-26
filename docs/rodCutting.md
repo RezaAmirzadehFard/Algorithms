@@ -1,6 +1,6 @@
 # Rod Cutting
 ## Problem :
- >Given a rod of length `n` inches and table of prices `pi` for `i=1,2,...,n`, determine the maximum revenue `rn` obtainable by cutting up the rod and selling the pieces.
+ >Given a rod of length `n` inches and table of prices `p_i` for `i=1,2,...,n`, determine the maximum revenue `r_n` obtainable by cutting up the rod and selling the pieces.
 ## Recursive Formula :
 - `n` is length of rod
 - `i` is an index that shows feasible location for cutting
@@ -10,6 +10,56 @@
 ### Formula :
 
 `r[n]= max(p[i] + r[n-i])` & `1 <= i <= n`
+
+## Suboptimality:
+We prove **suboptimality** of a Dynamic Programming problem with **Proofing by Contradiction (برهان خلف)**.
+
+### **Initial Assumption (فرض مسئله):**
+Suppose we have a rod of length (n), and we want to cut it into smaller pieces in such a way that the total selling price is maximized.
+
+```
+          Cutting     Cutting
+          Position    Position
+             ↓           ↓            
+  0                                  n
+  |----------|-----------|-----------|              Original Rod (Length n)
+             |<--------->|
+              Subproblem
+```
+
+### **To Prove (Claim/حکم):**
+
+Assume that an optimal solution for the original problem contains a subproblem that is not optimally solved.
+
+### **Assume the opposite of claim (فرض خلف):**
+
+Assume that an optimal solution for the original problem contains a subproblem that is not optimally solved.
+
+### **Find a better solution:**
+
+Suppose we can find a better solution for this subproblem, meaning that we can cut the corresponding segment in a different way and obtain a higher total selling price.
+
+### **Replace the subsolution:**
+
+Since this segment is part of the original solution, we can replace its current cutting arrangement with the better solution we have found.
+
+### **Obtain a better overall solution:**
+
+As a result, we obtain a better solution for the original problem, because the total selling price increases while the remaining parts of the solution stay unchanged.
+
+### **Reach a contradiction:**
+
+However, this contradicts our initial assumption that the original solution was optimal. **※**
+
+### **Conclude optimal substructure:**
+
+Therefore, our assumption must be false. The subproblem must also have an optimal solution.
+
+### **Conclusion:**
+
+Thus, we can conclude that the problem satisfies the Optimal Substructure Property: an optimal solution to the original problem contains optimal solutions to its subproblems.
+
+
 
 ## Top-Down :
 ```java
@@ -65,25 +115,25 @@ public class BottomUp {
 
 ### Time Complexity:
 
-#### Bruteforce
+#### **Bruteforce**
 Time complexity of rod cutting problem without applying _Dynamic Programming_ obtain like below:
 - Given a rod with length of `n`
 - At each point, you can either choose to cut or not cut
 
 So If the length of the rod is `n`,  then there are `2^(n - 1)` ways to cut the rod. Therefore, the time complexity of the brute force approach is exponential, specifically `O(2^n)`.
-#### Dynamic Programming
+#### **Dynamic Programming**
 Time complexity of rod cutting problem with applying _Dynamic Programming_ obtain like below:
 
 we can apply dynamic programming algorithm to a problem with two approaches.
 
-##### Top-Down
+##### **Top-Down**
 In top-down approach we use recursive tree to calculate time complexity of rod cut problem.
 
 `n + n - 1 + n - 2 + ... + 0 = (n(n+1))/2` 
 
 Therefore, response of sigma is polynomial with degree of `2`. So we can say the time complexity of top-down obtain from recursive tree is `O(n^2)`.
 
-##### Bottom-Up
+##### **Bottom-Up**
 In bottom-up approach we use asymptotic analysis. In bottom-up code we have two for-loops:
 ```
 for (int j = 1; j <= n; j++){
@@ -106,7 +156,7 @@ So we can say the time complexity of bottom-up solve with asymptotic analysis is
 
 ---
 
-### Time Complexity:
+### Space Complexity:
 Space complexity of rod cutting problem is `O(n)`, because of using an auxiliary array with length of `n` to store subproblems values.
 
 ---

@@ -130,125 +130,6 @@ public class BottomUp {
 ```
 > You need a find maximum method to above code works well. For complete code, details and other forms [click](dynamicProgarmming/rodcut/BottomUpRodCut.java).
 
-
-## Time Complexity:
-- O(n^3)
-## Space Complexity:
-We use 2 dimension array with size of (n*n) for memoization, so Space Complexity is O(n^2).
-
-# Matrix-Chain Multiplication
-
-**Given:**
-
-Suppose we have a sequence of `n` matrices:
-
-\[
-A_1,A_2,A_3,\ldots,A_n
-\]
-
-The objective is to find the optimal parenthesization of the matrix chain so that the total number of scalar multiplications is minimized.
-
-We define `p` as an array containing the dimensions of the matrices. Matrix `A_i` has dimensions:
-
-\[
-p[i-1]\times p[i]
-\]
-
-The recursive formula is:
-
-\[
-m[i,j]=
-\begin{cases}
-0 & i=j\\
-\displaystyle\min_{i\leq k<j}
-\{m[i,k]+m[k+1,j]+p[i-1]p[k]p[j]\}
-& i<j
-\end{cases}
-\]
-
-Where:
-- `m[i][j]`: Minimum multiplication cost of multiplying matrices `A_i` through `A_j`.
-- `k`: The position where we split the matrix chain.
-- `p[i-1] * p[k] * p[j]`: Cost of multiplying the two resulting matrices.
-
----
-
-## Top-Down:
-
-```java
-public class TopDown {
-    public int topDownMatrixProduct(int[] p, int i, int j, int[][] m) {
-        if (i >= j) {
-            return 0;
-        }
-
-        if (m[i][j] > 0) {
-            return m[i][j];
-        }
-
-        int min = Integer.MAX_VALUE;
-
-        for (int k = i; k < j; k++) {
-            int q = topDownMatrixProduct(p, i, k, m)
-                  + topDownMatrixProduct(p, k + 1, j, m)
-                  + (p[i - 1] * p[k] * p[j]);
-
-            if (q < min) {
-                min = q;
-            }
-        }
-
-        m[i][j] = min;
-        return min;
-    }
-}
-```
-
-> You need to initialize the memoization array `m` with zeros. You also need to call the method with `i = 1` and `j = n`, where `n = p.length - 1`.
-
-For complete code and details, you can refer to the Matrix-Chain Multiplication implementation.
-
----
-
-## Bottom-Up:
-
-```java
-public class BottomUp {
-    public static int[][] matrixChainOrder(int[] p) {
-        int n = p.length - 1;
-        int[][] m = new int[n + 1][n + 1];
-        int[][] s = new int[n + 1][n + 1];
-
-        for (int i = 1; i <= n; i++) {
-            m[i][i] = 0;
-        }
-
-        for (int l = 2; l <= n; l++) {
-            for (int i = 1; i <= n - l + 1; i++) {
-                int j = l + i - 1;
-                int min = Integer.MAX_VALUE;
-
-                for (int k = i; k < j; k++) {
-                    int q = m[i][k] + m[k + 1][j]
-                          + p[i - 1] * p[k] * p[j];
-
-                    if (q < min) {
-                        min = q;
-                        s[i][j] = k;
-                    }
-                }
-
-                m[i][j] = min;
-            }
-        }
-
-        return m;
-    }
-}
-```
-
-> The array `m` stores the minimum multiplication costs, while `s` stores the optimal splitting positions. The `s` array is useful for reconstructing the optimal parenthesization.
-
 ---
 
 # Time Complexity:
@@ -391,11 +272,8 @@ Let's examine both approaches:
 - We use a two-dimensional memoization array `m` with dimensions `(n+1) × (n+1)`.
 - The maximum recursion depth is `O(n)`.
 
-Therefore:
-
-`S(n)=O(n^2)+O(n)`
-
-`S(n)=O(n^2)`
+Therefore: 
+`S(n)=O(n^2)+O(n)` => `S(n)=O(n^2)`
 
 **Bottom-Up:**
 
@@ -403,10 +281,7 @@ Therefore:
 - Each array has dimensions `(n+1) × (n+1)`.
 
 Therefore:
-
-`S(n)=O(n^2)+O(n^2)`
-
-`S(n)=O(n^2)`
+`S(n)=O(n^2)+O(n^2)` => `S(n)=O(n^2)`
 
 ---
 
